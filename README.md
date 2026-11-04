@@ -21,7 +21,10 @@ of new code and a few dozen changed bytes.
 
 ## What it looks like
 
-Demo video: *(coming soon, filmed by a parent holding the player at an awkward angle)*.
+![Category screen, player screen, horizontal volume bar](docs/media/screens.jpg)
+
+**[Watch the 37-second demo](docs/media/demo.mp4)** (boot, pick a category, browse, play, volume).
+Filmed by a parent at an awkward angle, sound removed for everyone's benefit.
 
 - **Category screen** (replaces the home icon grid): left/right to choose, Play to go.
 - **Player screen** (replaces "now playing"), on a black background:
