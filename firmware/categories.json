@@ -1,0 +1,10 @@
+{
+  "_comment": "Category names (ASCII only, max ~11 characters) and number of tracks in each, in card order. card/build_card.py writes this file for you.",
+  "categories": [
+    {"name": "Chansons", "count": 4},
+    {"name": "Comptines", "count": 37},
+    {"name": "Emilie Jolie", "count": 19},
+    {"name": "Songs", "count": 35},
+    {"name": "Nursery", "count": 10}
+  ]
+}
