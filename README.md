@@ -92,8 +92,22 @@ expected bytes. In other words it says no politely instead of bricking.
    ```
    Only the sectors that differ are written. Each is read back and checked, then the whole chip is
    compared. The settings area is never touched.
-6. Unplug, switch on with a long press. The first start after a card change takes a few seconds
-   while the player re-indexes.
+6. Unplug and switch on with a long press on **Play**. See the next section if it plays dead.
+
+### "It won't turn on after flashing"
+
+Normal, sadly. After a flash the player often sits on a black screen and ignores you for a while.
+Our best guess: it stays latched in the bootloader state until it fully powers down, and anything
+that holds **VOL** during power-up sends it straight back to the bootloader (black screen again).
+The first start after a card change also rebuilds the card index before anything appears. We never
+pinned down the exact cause. What has worked every time, usually within a minute:
+
+- unplug the USB cable;
+- hold **Play** (the centre button) for about 10 s to force it off, then let go;
+- hold **Play** again for about 3 s to switch it on, **without touching VOL**;
+- if the screen stays black, wait a few seconds (index rebuild), then repeat.
+
+Mashing every button for a minute also works eventually, though it's less dignified.
 
 **Undo everything:** `./flash.sh write stock-2M.bin` in bootloader mode.
 
