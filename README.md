@@ -21,20 +21,7 @@ of new code and a few dozen changed bytes.
 
 ## What it looks like
 
-```
- at boot                         after Play                     hold VOL, then prev/next
-+--------------------+          +--------------------+          +--------------------+
-|  08:00         [=] |          | All the Small  [=] |          | All the Small  [=] |
-| +----------------+ |          | Things             |          | Things             |
-| |   Chansons     | |          | blink-182          |  (blue)  | +----------------+ |
-| +----------------+ |          | ======-----------  |          | |█████████░░░░░░░| |
-| |   Comptines    | |  Play    | 00:00:37           |          | +----------------+ |
-| +----------------+ | -------> |--------------------| (blue)   | 00:00:37           |
-| | Emilie Jolie   | |          |   Chanson finale   |          |   ...              |
-| |    Songs       | | <------- | > All the Small... |          |                    |
-| |   Nursery      | | hold     | [ APT            ] |  (blue)  |                    |
-+--------------------+  Play    +--------------------+          +--------------------+
-```
+Demo video: *(coming soon, filmed by a parent holding the player at an awkward angle)*.
 
 - **Category screen** (replaces the home icon grid): left/right to choose, Play to go.
 - **Player screen** (replaces "now playing"), on a black background:
@@ -47,8 +34,6 @@ of new code and a few dozen changed bytes.
 - **Volume:** the stock gesture (hold VOL, then prev/next), but the bar is now horizontal, solid and
   boxed, and *previous = quieter*, like a normal human would expect.
 - **No clock screensaver.** It's 2026; the child does not need a desk clock.
-
-Demo video: *(coming soon, filmed by a parent holding the player at an awkward angle)*.
 
 ## The device
 
