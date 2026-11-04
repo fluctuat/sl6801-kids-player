@@ -1,6 +1,6 @@
 # sl6801-kids-player
 
-*Several evenings of reverse engineering, so a five-year-old can find "Baby Shark" without opening
+*A few hours of reverse engineering, so a five-year-old can find "Baby Shark" without opening
 the e-book reader.*
 
 This project patches the firmware of a cheap no-name MP3 player so it does one thing: play music.
@@ -138,7 +138,7 @@ good MP3s with "Unsupported Files" because one index file hadn't been built.
 - [OpenHuilian](https://github.com/spacedouut/OpenHuilian) and [OpenPod](https://github.com/zeroproj/openpod):
   notes and a custom firmware for related Smartlink devices. OpenPod targets a *different*
   `yp3_2.0.43` build; **do not flash it on this player**.
-- Ghidra and radare2, for making several evenings disappear.
+- Ghidra and radare2, for making a few hours disappear.
 
 ## Legal-ish
 
