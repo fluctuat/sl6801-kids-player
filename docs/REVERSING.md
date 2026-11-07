@@ -70,6 +70,9 @@ to the default group, exactly as stock page 4 does. Key codes:
 - `0x85`/`0x88` long prev/next, `0x86`/`0x89` their release;
 - `0x81` M, `0xA0` VOL.
 
+On the player page the patch sends both M and long Play to the stock "back" event
+`FUN_d23aac(4, 1, 0, 0x15)`, which the app answers by opening page 1 (the category chooser).
+
 ## 4. Media database and playback (the part that took longest)
 
 The player never plays "a file". It plays an **index into a playlist file** on the card:

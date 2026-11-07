@@ -33,7 +33,7 @@ Filmed by a parent at an awkward angle, sound removed for everyone's benefit.
     past 104 songs to reach song 80. Left/right move the highlight and wrap around. Nothing plays
     until Play is pressed. Play starts the highlighted song, or pauses/resumes the one already
     playing. `>` marks the song that's playing.
-  - Hold Play to go back to the categories; the music keeps playing meanwhile.
+  - Press **M** (or hold Play) to go back to the categories; the music keeps playing meanwhile.
 - **Volume:** the stock gesture (hold VOL, then prev/next), but the bar is now horizontal, solid and
   boxed, and *previous = quieter*, like a normal human would expect.
 - **No clock screensaver.** It's 2026; the child does not need a desk clock.

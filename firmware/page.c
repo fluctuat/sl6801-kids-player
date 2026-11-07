@@ -165,7 +165,7 @@ static void cat_range(uint32_t idx, uint32_t count, uint32_t *lo, uint32_t *hi)
     if (*lo >= count) { *lo = 0; *hi = count; }
 }
 
-enum { KEY_PLAY = 0x0a, KEY_NEXT = 0x13, KEY_PREV = 0x14, KEY_LONG_PLAY = 0xa1,
+enum { KEY_PLAY = 0x0a, KEY_NEXT = 0x13, KEY_PREV = 0x14, KEY_LONG_PLAY = 0xa1, KEY_M = 0x81,
        KEY_L_LEFT = 0x85, KEY_L_LEFT_REL = 0x86, KEY_LP_LEFT = 0x87,
        KEY_L_RIGHT = 0x88, KEY_L_RIGHT_REL = 0x89, KEY_LP_RIGHT = 0x8a };
 
@@ -552,6 +552,7 @@ static void key_cb(lv_event_t *e)
         if (p->sel == PB_CUR_INDEX) ui_post_event(4, 5, 1, 4);               /* stock play/pause */
         else if (p->sel <= 0xffff)  ui_post_event(4, 5, (uint16_t)p->sel, 9); /* play index (app hook) */
         return;
+    case KEY_M:                                                             /* M = back, like long Play */
     case KEY_LONG_PLAY:   ui_post_event(4, 1, 0, 0x15); return;             /* stock "back": app -> page 1 (categories) */
     case KEY_L_LEFT:      ui_post_event(4, 5, 0, 5); return;
     case KEY_L_RIGHT:     ui_post_event(4, 5, 2, 5); return;
