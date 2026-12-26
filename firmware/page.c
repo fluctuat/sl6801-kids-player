@@ -677,7 +677,7 @@ void page_reply(ui_msg_t *m)
     if (m == 0 || p == 0) return;
     /* The app ignores page-4 requests until page 4 is its current page, so the names request
      * posted from page_create is lost: re-ask on every reply until the window is loaded. */
-    if (m->kind == 3 && p->count != 0 && p->names_first != p->first) {
+    if (m->kind == 3 && !(m->ctrl == 3 && m->idx >= 5 && m->idx <= 8) && p->count != 0 && p->names_first != p->first) {
         p->names_req = 0xffffffffu;
         render_rows(p);
     }
@@ -878,18 +878,22 @@ static int read_artist(uint32_t idx, char *artist)
         if (buf[0] == 0) break;                      /* padding */
         fsize = id3_size(buf + 4, v4);
         pos += 10;
-        if (fsize == 0 || pos + fsize > tagsize) break;
-        if (buf[0] == 'T' && buf[1] == 'P' && buf[2] == 'E' && buf[3] == '1') {
-            uint32_t want = fsize < sizeof(buf) ? fsize : sizeof(buf);
-            if (f_read(fil, buf, want, &br) != 0) break;
-            id3_text_to_utf8(buf, br, artist);
-            found = (artist[0] != 0);
-            fsize -= want;
-        }
-        for (i = fsize; i > 0;) {                    /* skip the rest of the frame body */
-            uint32_t want = i < sizeof(buf) ? i : sizeof(buf);
-            if (f_read(fil, buf, want, &br) != 0 || br == 0) { i = 0; found = found ? 1 : -1; break; }
-            i -= br;
+        if (fsize == 0 || fsize > tagsize - pos) break;
+        {
+            uint32_t rem = fsize;
+            if (buf[0] == 'T' && buf[1] == 'P' && buf[2] == 'E' && buf[3] == '1') {
+                uint32_t want = rem < sizeof(buf) ? rem : sizeof(buf);
+                if (f_read(fil, buf, want, &br) != 0) break;
+                id3_text_to_utf8(buf, br, artist);
+                found = (artist[0] != 0);
+                if (br < want) break;
+                rem -= want;
+            }
+            for (i = rem; i > 0 && !found;) {        /* skip the rest of the frame body */
+                uint32_t want = i < sizeof(buf) ? i : sizeof(buf);
+                if (f_read(fil, buf, want, &br) != 0 || br == 0) { i = 0; found = -1; break; }
+                i -= br;
+            }
         }
         if (found < 0) break;
         pos += fsize;

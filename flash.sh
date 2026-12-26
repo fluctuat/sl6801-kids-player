@@ -18,12 +18,14 @@ ID="--id 301a:2800"
 cmd="${1:-}"; file="${2:-}"
 [ -n "$cmd" ] && [ -n "$file" ] || { sed -n '2,15p' "$0"; exit 1; }
 W="$(mktemp -d)"
-fail() { echo "*** $*"; echo "(work files kept in $W)"; exit 1; }
+trap 'rm -rf "$W"' EXIT
+fail() { echo "*** $*" >&2; exit 1; }
 
 case "$cmd" in
 backup)
   [ -e "$file" ] && fail "$file exists"
   $SMTLINK --wait 15 $ID init flash_id read_flash 0 2M "$W/a.bin" read_flash 0 2M "$W/b.bin" || fail "read failed"
+  [ "$(wc -c < "$W/a.bin")" -eq 2097152 ] || fail "readback length is not 2 MiB"
   cmp -s "$W/a.bin" "$W/b.bin" || fail "the two reads differ: unstable USB link, try another port or cable"
   cp "$W/a.bin" "$file" && shasum -a 256 "$file" && echo "backup OK: $file"
   ;;
@@ -33,6 +35,7 @@ write)
   SECTORS=$(python3 -I - "$W/before.bin" "$file" "$W" <<'PY'
 import sys
 a = open(sys.argv[1], 'rb').read(); b = open(sys.argv[2], 'rb').read(); w = sys.argv[3]
+assert len(a) == 2 * 1024 * 1024, 'initial readback length %d != 2 MiB' % len(a)
 assert len(b) >= 0x1fc000, 'image too small'
 assert a[:0xd000] == b[:0xd000], 'bootloader area differs from the image: refusing (wrong device or image?)'
 out = []
@@ -49,11 +52,17 @@ PY
     echo "sector 0x$s written and verified"
   done
   $SMTLINK $ID read_flash 0 2M "$W/after.bin" || fail "final read failed"
-  python3 -I - "$W/after.bin" "$file" <<'PY'
+  python3 -I - "$W/after.bin" "$file" <<'PY' || fail "final chip verification failed"
 import sys
 a = open(sys.argv[1], 'rb').read(); b = open(sys.argv[2], 'rb').read()
+if len(a) != 2 * 1024 * 1024:
+    sys.exit('final readback length %d != 2 MiB' % len(a))
+if len(b) < 0x1fc000:
+    sys.exit('image too small (%d bytes)' % len(b))
 n = sum(1 for i in range(0x1fc000) if a[i] != b[i])
-print('DONE: chip matches the image' if n == 0 else 'WARNING: %d bytes differ' % n)
+if n != 0:
+    sys.exit('WARNING: %d bytes differ' % n)
+print('DONE: chip matches the image')
 PY
   echo "Unplug the player and switch it on (long press)."
   ;;

@@ -54,17 +54,26 @@ def main():
     music = os.path.join(a.output, 'MUSIC')
     if os.path.exists(music) and os.listdir(music):
         sys.exit('%s is not empty' % music)
-    os.makedirs(music, exist_ok=True)
 
-    cats, n = [], 0
+    plan, total = [], 0
     for d in dirs:
         files = sorted(f for f in os.listdir(os.path.join(a.source, d))
                        if f.lower().endswith(AUDIO) and not f.startswith('.'))
         if not files:
             sys.exit('category folder %r has no mp3 files' % d)
         name = re.sub(r'^\s*\d+\s*[-.)]?\s*', '', d).strip()
+        if not name:
+            sys.exit('category folder %r has an empty category name after stripping leading numbers' % d)
         if not all(32 <= ord(c) < 127 for c in name):
             sys.exit('category name %r must be ASCII (the 18 px font has no accents)' % name)
+        total += len(files)
+        if total > 999:
+            sys.exit('too many tracks (%d): 3-digit prefix supports at most 999 tracks' % total)
+        plan.append((d, name, files))
+
+    os.makedirs(music, exist_ok=True)
+    cats, n = [], 0
+    for d, name, files in plan:
         for f in files:
             n += 1
             dst = os.path.join(music, '%03d %s.mp3' % (n, clean_title(f)))
@@ -72,7 +81,8 @@ def main():
         cats.append({'name': name, 'count': len(files)})
         print('%-14s %3d tracks (%03d-%03d)' % (name, len(files), n - len(files) + 1, n))
 
-    json.dump({'categories': cats}, open(a.categories, 'w'), indent=2, ensure_ascii=True)
+    with open(a.categories, 'w') as fp:
+        json.dump({'categories': cats}, fp, indent=2, ensure_ascii=True)
     print('%d tracks in %s; wrote %s' % (n, music, os.path.normpath(a.categories)))
 
 
